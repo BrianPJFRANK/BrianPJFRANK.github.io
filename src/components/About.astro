@@ -1,0 +1,47 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="index">02</span> About Me</h2>
+    <div class="about-grid reveal">
+      <p class="label">Who I am</p>
+      <p class="bio">{profile.bio}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .bio {
+    color: var(--text);
+    font-size: 1.15rem;
+    max-width: 640px;
+  }
+
+  @media (max-width: 700px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

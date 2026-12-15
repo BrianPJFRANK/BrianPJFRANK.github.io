@@ -1,0 +1,74 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { profile } from "../data/profile";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={`${profile.name} — ${profile.tagline}`} />
+    <title>{profile.name} | Portfolio</title>
+  </head>
+  <body>
+    <Nav />
+
+    <main>
+      <Hero />
+
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title reveal"><span class="index">01</span> Projects</h2>
+          <div class="grid">
+            {profile.projects.map((project, i) => <ProjectCard project={project} index={i} />)}
+          </div>
+        </div>
+      </section>
+
+      <About />
+    </main>
+
+    <Contact />
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    </script>
+
+    <style>
+      #projects {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+      }
+
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>
