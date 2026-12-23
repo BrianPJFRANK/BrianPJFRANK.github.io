@@ -21,6 +21,13 @@ export const profile = {
   },
   projects: [
     {
+      title: "Ez2Read",
+      description:
+        "Ez2Read is a local-first reading workbench. Import a web page, PDF, DOCX, Markdown, or plain text file, read the cleaned article, then use a model you configure to mark key passages, write a summary, and keep notes beside the original text. Articles, analysis, notes, and the API key stay on your computer. There is no account and no cloud sync. The interface supports English, Simplified Chinese, and Traditional Chinese, and a Windows installer is available.",
+      tags: ["Reading tool", "Local-first", "AI summary", "Electron", "Next.js"],
+      repo: "https://github.com/BrianPJFRANK/Ez2Read",
+    },
+    {
       title: "ChunkMaster",
       description:
         "An English phrase trainer with flashcards, fill-in-the-blank, spaced review, and human-approved AI lessons.",
